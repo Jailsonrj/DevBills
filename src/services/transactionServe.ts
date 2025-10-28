@@ -1,0 +1,41 @@
+import type { CreateTransactionDTO, MonthlyItem, Transaction, TransactionFilter, TransactionSummary } from "../types/transactions";
+import { api } from "./api";
+
+export const getTransactions = async(filter?: Partial<TransactionFilter>): Promise<Transaction[]> => {
+
+    const response = await api.get<Transaction[]>('/transaction', {
+        params: filter
+    })
+
+    return response.data
+}
+
+export const getTransactionsSummary = async (month: number, year: number):Promise<TransactionSummary> => {
+
+    const response = await api.get<TransactionSummary>('/transaction/summary', {
+        params: {month, year}
+    })
+
+    return response.data
+}
+
+export const getTransactionsMonthly = async (month: number, year: number, months?: number):Promise<{history: MonthlyItem[]}> => {
+
+    const response = await api.get('/transaction/historical', {
+        params: {month, year, months}
+    })
+
+    return response.data
+}
+
+export const deleteTransactions = async (id: string):Promise<void> => {
+    await api.delete(`/transaction/${id}`)
+}
+
+export const creatTransaction = async (transactionData: CreateTransactionDTO): Promise<Transaction> => {
+    const response = await api.post<Transaction>('/transaction', transactionData)
+
+    return response.data
+}
+
+
